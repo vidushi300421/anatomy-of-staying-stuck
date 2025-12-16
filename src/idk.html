@@ -1,0 +1,805 @@
+<div class="assaya-hifi-embed">
+    <style>
+      @import url('https://fonts.cdnfonts.com/css/cabinet-grotesk');
+  
+      .assaya-hifi-embed,
+      .assaya-hifi-embed * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont,
+          "Segoe UI", system-ui, sans-serif;
+      }
+  
+      .assaya-hifi-embed {
+        background:#0f172a;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:40px 0;
+      }
+  
+      .assaya-hifi-frame {
+        width:978;
+        height:680px;
+        background:#ffffff;
+        border-radius:20px;
+        border:1px solid #d4e6f7;
+        padding:20px 24px;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+        box-shadow:0 18px 45px rgba(15,23,42,0.20);
+      }
+  
+      .assaya-hifi-header {
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        font-size:10px;
+      }
+      .assaya-hifi-header-title {
+        font-size:14px;
+        font-weight:500;
+        margin-bottom:4px;
+        color:#0b1020;
+      }
+      .assaya-hifi-header-sub {
+        color:#6b7280;
+        font-size:10px;
+        max-width:430px;
+      }
+  
+      .assaya-hifi-header-actions {
+        display:flex;
+        gap:8px;
+      }
+      .assaya-hifi-chip-btn {
+        border-radius:999px;
+        border:1px solid #1f2933;
+        padding:6px 12px;
+        font-size:9px;
+        background:linear-gradient(135deg,#f9fcff,#e4f1fb);
+        color:#0b1020;
+        box-shadow:0 1px 0 rgba(255,255,255,0.8) inset;
+        cursor:default;
+      }
+      .assaya-hifi-chip-btn:nth-child(2) {
+        background:linear-gradient(135deg,#2563eb,#1d4ed8);
+        color:#ffffff;
+        border-color:#1d4ed8;
+        box-shadow:0 6px 14px rgba(37,99,235,0.35);
+      }
+  
+      /* Metric row */
+      .assaya-hifi-metric-row {
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:8px;
+        font-size:9px;
+      }
+      .assaya-hifi-metric-card {
+        border-radius:12px;
+        border:1px solid #d4e6f7;
+        padding:8px 10px;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        background:linear-gradient(145deg,#f9fcff,#edf5ff);
+      }
+      .assaya-hifi-metric-label {
+        color:#6b7280;
+        font-size:9px;
+        text-transform:uppercase;
+        letter-spacing:0.06em;
+      }
+      .assaya-hifi-metric-value {
+        font-size:20px;
+        font-weight:600;
+        color:#0b1020;
+      }
+      .assaya-hifi-metric-sub {
+        font-size:9px;
+        color:#9ca3af;
+      }
+  
+      /* Main grid */
+      .assaya-hifi-main-grid {
+        flex:1;
+        display:grid;
+        grid-template-columns:1.1fr 0.9fr;
+        gap:10px;
+        min-height:0;
+      }
+  
+      .assaya-hifi-left-column {
+        display:grid;
+        grid-template-rows:1.3fr 0.9fr;
+        gap:8px;
+        min-height:0;
+      }
+      .assaya-hifi-right-column {
+        display:grid;
+        grid-template-rows:1.3fr 0.9fr;
+        gap:8px;
+        min-height:0;
+      }
+  
+      .assaya-hifi-panel {
+        border-radius:14px;
+        border:1px solid #d4e6f7;
+        padding:8px 10px;
+        font-size:9px;
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+        overflow:hidden;
+        background:radial-gradient(circle at top left,#f3f8ff 0,#ffffff 55%);
+      }
+      .assaya-hifi-panel-title-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+      }
+      .assaya-hifi-panel-title {
+        font-size:10px;
+        font-weight:500;
+        color:#0b1020;
+      }
+      .assaya-hifi-panel-sub {
+        font-size:9px;
+        color:#9ca3af;
+      }
+  
+      /* Assay comparison */
+      .assaya-hifi-assay-grid {
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:6px;
+        flex:1;
+      }
+  
+      .assaya-hifi-assay-card {
+        border-radius:10px;
+        border:1px solid #d4e6f7;
+        padding:6px;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        background:linear-gradient(135deg,rgba(203,233,248,0.35),#ffffff);
+      }
+  
+      .assaya-hifi-assay-header {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:9px;
+        color:#0b1020;
+      }
+  
+      .assaya-hifi-badge {
+        padding:2px 7px;
+        border-radius:999px;
+        font-size:8px;
+        font-weight:500;
+        display:inline-flex;
+        align-items:center;
+        gap:4px;
+      }
+      .assaya-hifi-badge span.assaya-hifi-dot {
+        width:6px;
+        height:6px;
+        border-radius:999px;
+        background:currentColor;
+      }
+      .assaya-hifi-badge-pass {
+        background:rgba(34,197,94,0.10);
+        color:#15803d;
+        border:1px solid rgba(34,197,94,0.40);
+      }
+      .assaya-hifi-badge-check {
+        background:rgba(245,158,11,0.10);
+        color:#b45309;
+        border:1px solid rgba(245,158,11,0.40);
+      }
+      .assaya-hifi-badge-fail {
+        background:rgba(239,68,68,0.10);
+        color:#b91c1c;
+        border:1px solid rgba(239,68,68,0.40);
+      }
+  
+      .assaya-hifi-assay-visual {
+        flex:1;
+        border-radius:8px;
+        border:1px solid #d1d5db;
+        background:#ffffff;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        position:relative;
+        margin-top:3px;
+        padding:4px;
+      }
+      .assaya-hifi-assay-caption {
+        font-size:8px;
+        color:#6b7280;
+        line-height:1.35;
+        margin-top:4px;
+      }
+  
+      /* uncertainty mini bars */
+      .assaya-hifi-uncertainty-bars {
+        position:absolute;
+        right:5px;
+        top:5px;
+        display:flex;
+        gap:2px;
+        align-items:flex-end;
+      }
+      .assaya-hifi-unc-bar {
+        width:3px;
+        border-radius:2px;
+        background:#1f2937;
+      }
+      .assaya-hifi-unc-high { height:11px; opacity:0.9; }
+      .assaya-hifi-unc-med  { height:8px; opacity:0.6; }
+      .assaya-hifi-unc-low  { height:5px; opacity:0.3; }
+  
+      /* PCR bands */
+      .assaya-hifi-pcr-bands {
+        width:72%;
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+      }
+      .assaya-hifi-pcr-band {
+        width:8px;
+        background:linear-gradient(to bottom,#9ca3af,#4b5563);
+        border-radius:3px;
+      }
+      .assaya-hifi-band-strong { height:26px; opacity:0.98; }
+      .assaya-hifi-band-med    { height:18px; opacity:0.7; }
+      .assaya-hifi-band-weak   { height:11px; opacity:0.45; }
+  
+      /* qPCR curve */
+      .assaya-hifi-qpcr-curve {
+        width:80%;
+        height:70%;
+        border-left:1px solid #e5e7eb;
+        border-bottom:1px solid #e5e7eb;
+        position:relative;
+      }
+      .assaya-hifi-qpcr-threshold {
+        position:absolute;
+        left:0;
+        right:0;
+        top:40%;
+        border-top:1px dashed #f97316;
+      }
+      .assaya-hifi-qpcr-line {
+        position:absolute;
+        left:5%;
+        right:5%;
+        bottom:6px;
+        height:60%;
+        border-radius:30px 0 0 0;
+        border:1.4px solid #2563eb;
+        border-bottom:none;
+        transform-origin:left bottom;
+        transform:skewX(-10deg);
+      }
+  
+      /* sequencing peak */
+      .assaya-hifi-seq-peak {
+        width:80%;
+        height:70%;
+        border-bottom:1px solid #e5e7eb;
+        position:relative;
+      }
+      .assaya-hifi-seq-peak::before {
+        content:"";
+        position:absolute;
+        left:10%;
+        right:10%;
+        bottom:0;
+        height:68%;
+        border-radius:50% 50% 0 0;
+        border:1.4px solid #0f766e;
+        border-bottom:none;
+        background:linear-gradient(to top,rgba(45,212,191,0.15),transparent);
+      }
+  
+      /* samples list */
+      .assaya-hifi-sample-filters {
+        display:flex;
+        gap:4px;
+        margin-bottom:4px;
+      }
+      .assaya-hifi-filter-chip {
+        border-radius:999px;
+        border:1px solid #d4e6f7;
+        padding:3px 8px;
+        font-size:8px;
+        background:#f9fafb;
+        color:#4b5563;
+      }
+      .assaya-hifi-filter-chip.assaya-hifi-active {
+        background:#e0f2fe;
+        border-color:#3b82f6;
+        color:#0b1020;
+      }
+  
+      .assaya-hifi-sample-list {
+        flex:1;
+        border-radius:8px;
+        border:1px solid #e5e7eb;
+        padding:4px;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        overflow:hidden;
+        background:#ffffff;
+      }
+      .assaya-hifi-sample-row {
+        border-radius:7px;
+        border:1px solid #e5e7eb;
+        padding:4px 6px;
+        display:grid;
+        grid-template-columns:auto 1fr auto;
+        align-items:center;
+        gap:4px;
+        font-size:9px;
+        background:linear-gradient(135deg,#f9fafb,#ffffff);
+      }
+      .assaya-hifi-sample-row.assaya-hifi-highlight {
+        border-color:#3b82f6;
+        box-shadow:0 0 0 1px rgba(59,130,246,0.25);
+      }
+      .assaya-hifi-sample-id { font-weight:500; color:#0b1020; }
+      .assaya-hifi-sample-desc {
+        font-size:8px;
+        color:#6b7280;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      }
+  
+      .assaya-hifi-row-qc {
+        display:flex;
+        align-items:center;
+        gap:4px;
+      }
+      .assaya-hifi-qc-bar-track {
+        width:42px;
+        height:4px;
+        border-radius:999px;
+        background:#e5e7eb;
+        overflow:hidden;
+      }
+      .assaya-hifi-qc-bar-fill {
+        height:100%;
+        width:70%;
+        background:linear-gradient(to right,#f97316,#22c55e);
+      }
+  
+      /* cross-assay matrix */
+      .assaya-hifi-matrix-table {
+        width:100%;
+        border-collapse:collapse;
+        font-size:8px;
+        margin-top:4px;
+      }
+      .assaya-hifi-matrix-table th,
+      .assaya-hifi-matrix-table td {
+        border-bottom:1px solid #e5e7eb;
+        padding:3px 4px;
+        text-align:right;
+      }
+      .assaya-hifi-matrix-table th:first-child,
+      .assaya-hifi-matrix-table td:first-child {
+        text-align:left;
+      }
+      .assaya-hifi-matrix-table thead th {
+        font-weight:500;
+        color:#6b7280;
+        background:#f9fafb;
+      }
+      .assaya-hifi-matrix-table tbody tr:nth-child(odd) td {
+        background:#f9fbff;
+      }
+  
+      /* Ct + AI panel */
+      .assaya-hifi-ct-ai-grid {
+        display:grid;
+        grid-template-columns:0.9fr 1.1fr;
+        gap:6px;
+        flex:1;
+        min-height:0;
+      }
+  
+      .assaya-hifi-ct-chart {
+        border-radius:10px;
+        border:1px solid #d4e6f7;
+        padding:6px;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        font-size:8px;
+        background:linear-gradient(135deg,#f4f8ff,#ffffff);
+      }
+      .assaya-hifi-ct-chart-title {
+        font-size:9px;
+        font-weight:500;
+        color:#0b1020;
+      }
+      .assaya-hifi-ct-bars {
+        flex:1;
+        display:flex;
+        align-items:flex-end;
+        justify-content:space-between;
+        padding:4px 4px 2px;
+      }
+      .assaya-hifi-ct-bar {
+        width:7px;
+        background:linear-gradient(to top,#0f172a,#6b7280);
+        border-radius:4px;
+      }
+      .assaya-hifi-ct-bar-center { height:32px; opacity:0.95; }
+      .assaya-hifi-ct-bar-mid    { height:24px; opacity:0.7; }
+      .assaya-hifi-ct-bar-outer  { height:14px; opacity:0.45; }
+  
+      .assaya-hifi-ct-axis {
+        display:flex;
+        justify-content:space-between;
+        font-size:7px;
+        color:#9ca3af;
+      }
+      .assaya-hifi-ct-note {
+        font-size:7px;
+        color:#6b7280;
+        margin-top:2px;
+      }
+  
+      .assaya-hifi-ai-summary-panel {
+        border-radius:10px;
+        border:1px dashed #94a3b8;
+        padding:6px;
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        font-size:8px;
+        background:linear-gradient(135deg,#f9fafb,#ffffff);
+      }
+      .assaya-hifi-ai-summary-header {
+        font-weight:500;
+        font-size:9px;
+        color:#0b1020;
+      }
+      .assaya-hifi-ai-summary-body {
+        flex:1;
+        overflow:hidden;
+      }
+      .assaya-hifi-ai-summary-body ul {
+        padding-left:12px;
+        font-size:7.5px;
+        line-height:1.4;
+        color:#4b5563;
+      }
+    </style>
+  
+    <div class="assaya-hifi-frame">
+      <!-- HEADER -->
+      <div class="assaya-hifi-header">
+        <div>
+          <div class="assaya-hifi-header-title">Assay Review Dashboard — Hi-Fi</div>
+          <div class="assaya-hifi-header-sub">
+            BRCA1 panel · 128 samples · unified PASS / CHECK / FAIL scoring · uncertainty surfaced first in every view.
+          </div>
+        </div>
+        <div class="assaya-hifi-header-actions">
+          <div class="assaya-hifi-chip-btn">Upload assay files</div>
+          <div class="assaya-hifi-chip-btn">Run QC scoring</div>
+        </div>
+      </div>
+  
+      <!-- METRICS -->
+      <div class="assaya-hifi-metric-row">
+        <div class="assaya-hifi-metric-card">
+          <div class="assaya-hifi-metric-label">Total samples</div>
+          <div class="assaya-hifi-metric-value">128</div>
+          <div class="assaya-hifi-metric-sub">Current batch</div>
+        </div>
+        <div class="assaya-hifi-metric-card">
+          <div class="assaya-hifi-metric-label">Pass</div>
+          <div class="assaya-hifi-metric-value">94</div>
+          <div class="assaya-hifi-metric-sub">High-confidence calls</div>
+        </div>
+        <div class="assaya-hifi-metric-card">
+          <div class="assaya-hifi-metric-label">Check</div>
+          <div class="assaya-hifi-metric-value">24</div>
+          <div class="assaya-hifi-metric-sub">Borderline / ambiguous</div>
+        </div>
+        <div class="assaya-hifi-metric-card">
+          <div class="assaya-hifi-metric-label">Fail</div>
+          <div class="assaya-hifi-metric-value">10</div>
+          <div class="assaya-hifi-metric-sub">Unusable data</div>
+        </div>
+      </div>
+  
+      <!-- MAIN GRID -->
+      <div class="assaya-hifi-main-grid">
+        <!-- LEFT COLUMN -->
+        <div class="assaya-hifi-left-column">
+          <!-- Assay comparison -->
+          <div class="assaya-hifi-panel">
+            <div class="assaya-hifi-panel-title-row">
+              <div>
+                <div class="assaya-hifi-panel-title">Assay comparison for selected sample</div>
+                <div class="assaya-hifi-panel-sub">
+                  Aligned PCR gel, qPCR curve, and sequencing peak for a single decision.
+                </div>
+              </div>
+              <div class="assaya-hifi-badge assaya-hifi-badge-check">
+                <span class="assaya-hifi-dot"></span>
+                A1 · CHECK
+              </div>
+            </div>
+  
+            <div class="assaya-hifi-assay-grid">
+              <!-- PCR -->
+              <div class="assaya-hifi-assay-card">
+                <div class="assaya-hifi-assay-header">
+                  <span>PCR gel</span>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-check">
+                    <span class="assaya-hifi-dot"></span>CHECK
+                  </span>
+                </div>
+                <div class="assaya-hifi-assay-visual">
+                  <div class="assaya-hifi-pcr-bands">
+                    <div class="assaya-hifi-pcr-band assaya-hifi-band-strong"></div>
+                    <div class="assaya-hifi-pcr-band assaya-hifi-band-med"></div>
+                    <div class="assaya-hifi-pcr-band assaya-hifi-band-weak"></div>
+                  </div>
+                  <div class="assaya-hifi-uncertainty-bars">
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-med"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-low"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-low"></div>
+                  </div>
+                </div>
+                <div class="assaya-hifi-assay-caption">
+                  One lane faint; band opacity encodes weaker signal and triggers a review state.
+                </div>
+              </div>
+  
+              <!-- qPCR -->
+              <div class="assaya-hifi-assay-card">
+                <div class="assaya-hifi-assay-header">
+                  <span>qPCR curve</span>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-check">
+                    <span class="assaya-hifi-dot"></span>CHECK
+                  </span>
+                </div>
+                <div class="assaya-hifi-assay-visual">
+                  <div class="assaya-hifi-qpcr-curve">
+                    <div class="assaya-hifi-qpcr-threshold"></div>
+                    <div class="assaya-hifi-qpcr-line"></div>
+                  </div>
+                  <div class="assaya-hifi-uncertainty-bars">
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-med"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-med"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-low"></div>
+                  </div>
+                </div>
+                <div class="assaya-hifi-assay-caption">
+                  Ct crosses just above the orange threshold band, clustering in the “uncertain” region.
+                </div>
+              </div>
+  
+              <!-- Sequencing -->
+              <div class="assaya-hifi-assay-card">
+                <div class="assaya-hifi-assay-header">
+                  <span>Sequencing peak</span>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-pass">
+                    <span class="assaya-hifi-dot"></span>PASS
+                  </span>
+                </div>
+                <div class="assaya-hifi-assay-visual">
+                  <div class="assaya-hifi-seq-peak"></div>
+                  <div class="assaya-hifi-uncertainty-bars">
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-high"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-med"></div>
+                    <div class="assaya-hifi-unc-bar assaya-hifi-unc-med"></div>
+                  </div>
+                </div>
+                <div class="assaya-hifi-assay-caption">
+                  Clean peak shape with low noise helps rescue borderline PCR / qPCR into a clear direction.
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Cross-assay matrix -->
+          <div class="assaya-hifi-panel">
+            <div class="assaya-hifi-panel-title-row">
+              <div class="assaya-hifi-panel-title">Cross-assay confidence matrix</div>
+              <div class="assaya-hifi-panel-sub">How often each assay drives PASS / CHECK / FAIL.</div>
+            </div>
+  
+            <table class="assaya-hifi-matrix-table">
+              <thead>
+                <tr>
+                  <th>Assay</th>
+                  <th>Pass</th>
+                  <th>Check</th>
+                  <th>Fail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PCR gel</td>
+                  <td>72%</td>
+                  <td>20%</td>
+                  <td>8%</td>
+                </tr>
+                <tr>
+                  <td>qPCR</td>
+                  <td>68%</td>
+                  <td>24%</td>
+                  <td>8%</td>
+                </tr>
+                <tr>
+                  <td>Sequencing</td>
+                  <td>84%</td>
+                  <td>12%</td>
+                  <td>4%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+  
+        <!-- RIGHT COLUMN -->
+        <div class="assaya-hifi-right-column">
+          <!-- Samples list -->
+          <div class="assaya-hifi-panel">
+            <div class="assaya-hifi-panel-title-row">
+              <div>
+                <div class="assaya-hifi-panel-title">Samples</div>
+                <div class="assaya-hifi-panel-sub">
+                  One-click selection updates all three assay views for the sample.
+                </div>
+              </div>
+            </div>
+  
+            <div class="assaya-hifi-sample-filters">
+              <div class="assaya-hifi-filter-chip assaya-hifi-active">All</div>
+              <div class="assaya-hifi-filter-chip">Pass</div>
+              <div class="assaya-hifi-filter-chip">Check</div>
+              <div class="assaya-hifi-filter-chip">Fail</div>
+            </div>
+  
+            <div class="assaya-hifi-sample-list">
+              <div class="assaya-hifi-sample-row assaya-hifi-highlight">
+                <div class="assaya-hifi-sample-id">A1</div>
+                <div class="assaya-hifi-sample-desc">
+                  Faint PCR band, borderline Ct, clean sequencing peak
+                </div>
+                <div class="assaya-hifi-row-qc">
+                  <div class="assaya-hifi-qc-bar-track">
+                    <div class="assaya-hifi-qc-bar-fill" style="width:55%;"></div>
+                  </div>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-check">
+                    <span class="assaya-hifi-dot"></span>CHECK
+                  </span>
+                </div>
+              </div>
+  
+              <div class="assaya-hifi-sample-row">
+                <div class="assaya-hifi-sample-id">A2</div>
+                <div class="assaya-hifi-sample-desc">
+                  Strong amplification, high confidence across assays
+                </div>
+                <div class="assaya-hifi-row-qc">
+                  <div class="assaya-hifi-qc-bar-track">
+                    <div class="assaya-hifi-qc-bar-fill" style="width:85%;"></div>
+                  </div>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-pass">
+                    <span class="assaya-hifi-dot"></span>PASS
+                  </span>
+                </div>
+              </div>
+  
+              <div class="assaya-hifi-sample-row">
+                <div class="assaya-hifi-sample-id">A3</div>
+                <div class="assaya-hifi-sample-desc">
+                  Noisy sequencing peak, late Ct, weak band
+                </div>
+                <div class="assaya-hifi-row-qc">
+                  <div class="assaya-hifi-qc-bar-track">
+                    <div class="assaya-hifi-qc-bar-fill" style="width:25%;"></div>
+                  </div>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-fail">
+                    <span class="assaya-hifi-dot"></span>FAIL
+                  </span>
+                </div>
+              </div>
+  
+              <div class="assaya-hifi-sample-row">
+                <div class="assaya-hifi-sample-id">A4</div>
+                <div class="assaya-hifi-sample-desc">
+                  Typical profile, consistent PASS on all assays
+                </div>
+                <div class="assaya-hifi-row-qc">
+                  <div class="assaya-hifi-qc-bar-track">
+                    <div class="assaya-hifi-qc-bar-fill" style="width:78%;"></div>
+                  </div>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-pass">
+                    <span class="assaya-hifi-dot"></span>PASS
+                  </span>
+                </div>
+              </div>
+  
+              <div class="assaya-hifi-sample-row">
+                <div class="assaya-hifi-sample-id">A5</div>
+                <div class="assaya-hifi-sample-desc">
+                  Borderline Ct only, good PCR and sequencing
+                </div>
+                <div class="assaya-hifi-row-qc">
+                  <div class="assaya-hifi-qc-bar-track">
+                    <div class="assaya-hifi-qc-bar-fill" style="width:60%;"></div>
+                  </div>
+                  <span class="assaya-hifi-badge assaya-hifi-badge-check">
+                    <span class="assaya-hifi-dot"></span>CHECK
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Ct distribution + AI summary -->
+          <div class="assaya-hifi-panel">
+            <div class="assaya-hifi-panel-title-row">
+              <div class="assaya-hifi-panel-title">Ct distribution &amp; AI summary</div>
+            </div>
+  
+            <div class="assaya-hifi-ct-ai-grid">
+              <!-- Ct distribution -->
+              <div class="assaya-hifi-ct-chart">
+                <div class="assaya-hifi-ct-chart-title">Ct distribution for CHECK samples</div>
+                <div class="assaya-hifi-ct-bars">
+                  <div class="assaya-hifi-ct-bar assaya-hifi-ct-bar-outer"></div>
+                  <div class="assaya-hifi-ct-bar assaya-hifi-ct-bar-mid"></div>
+                  <div class="assaya-hifi-ct-bar assaya-hifi-ct-bar-center"></div>
+                  <div class="assaya-hifi-ct-bar assaya-hifi-ct-bar-mid"></div>
+                  <div class="assaya-hifi-ct-bar assaya-hifi-ct-bar-outer"></div>
+                </div>
+                <div class="assaya-hifi-ct-axis">
+                  <span>18</span><span>22</span><span>26</span><span>30</span>
+                </div>
+                <div class="assaya-hifi-ct-note">
+                  Darker bars show where uncertainty clusters (Ct ~29–31).
+                </div>
+              </div>
+  
+              <!-- AI summary -->
+              <div class="assaya-hifi-ai-summary-panel">
+                <div class="assaya-hifi-ai-summary-header">AI QC interpretation</div>
+                <div class="assaya-hifi-ai-summary-body">
+                  <ul>
+                    <li>Borderline samples cluster around Ct 29–31.</li>
+                    <li>Most CHECK calls share weak PCR bands and late Ct.</li>
+                    <li>Sequencing quality is usually strong enough to confirm result direction.</li>
+                    <li>Uncertainty states are grouped into a single review queue instead of scattered panels.</li>
+                    <li>Reviewers see uncertainty first (badge + opacity) before opening raw assay files.</li>
+                  </ul>
+                </div>
+              </div>
+  
+            </div>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  
